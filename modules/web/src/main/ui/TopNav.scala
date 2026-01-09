@@ -37,6 +37,16 @@ final class TopNav(helpers: Helpers):
         )
       ),
       Option.when(ctx.noBot):
+        st.section(
+          linkTitle(langHref(routes.Tournament.home), trans.arena.arenaTournaments()),
+          div(role := "group")(
+            a(href := langHref(routes.Tournament.home))(trans.arena.arenaTournaments()),
+            a(href := langHref(routes.Swiss.home))(trans.swiss.swissTournaments()),
+            a(href := langHref(routes.Simul.home))(trans.site.simultaneousExhibitions())
+          )
+        )
+      ,
+      Option.when(ctx.noBot):
         val puzzleUrl = langHref(routes.Puzzle.home.url)
         st.section(
           linkTitle(puzzleUrl, trans.site.puzzles()),
